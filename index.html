@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bakkuri Snigdha — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #12151B;
+    --panel: #1A1F28;
+    --panel-2: #20262F;
+    --line: #2B323D;
+    --text: #E7E9EC;
+    --text-dim: #9AA3AF;
+    --amber: #E3B341;
+    --mint: #7EE3C9;
+    --coral: #FF6B5B;
+    --slate: #6B7280;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--coral); color: #12151B; }
+
+  a{ color: inherit; text-decoration: none; }
+
+  .wrap{ max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(18,21,27,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px;
+    max-width: 1080px; margin:0 auto;
+  }
+  .brand{ font-family: var(--mono); font-weight:700; font-size: 15px; letter-spacing: 0.5px; color: var(--text); }
+  .brand span{ color: var(--amber); }
+  .routes{ display:flex; gap: 4px; flex-wrap: wrap; }
+  .route-pill{
+    font-family: var(--mono); font-size: 12.5px; padding: 7px 12px;
+    border-radius: 20px; border: 1px solid transparent; color: var(--text-dim);
+    cursor:pointer; transition: all .18s ease; background:none;
+  }
+  .route-pill:hover{ color: var(--text); border-color: var(--line); }
+  .route-pill.active{ color: var(--bg); background: var(--mint); }
+
+  @media (max-width: 780px){
+    .routes{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 72px 0 56px;
+    display:grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;
+  }
+  @media (max-width: 900px){ .hero{ grid-template-columns: 1fr; padding-top: 44px; } }
+
+  .eyebrow{
+    font-family: var(--mono); font-size: 12.5px; color: var(--mint);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 18px;
+    display:flex; align-items:center; gap: 10px;
+  }
+  .eyebrow::before{
+    content:''; width: 8px; height:8px; border-radius: 50%; background: var(--mint);
+    box-shadow: 0 0 0 4px rgba(126,227,201,0.15);
+  }
+
+  h1{
+    font-family: var(--mono); font-weight: 800; font-size: clamp(32px, 4.4vw, 50px);
+    line-height: 1.12; letter-spacing: -0.5px; margin-bottom: 20px;
+  }
+  h1 .accent{ color: var(--amber); }
+
+  .hero-desc{ color: var(--text-dim); font-size: 16.5px; max-width: 480px; margin-bottom: 30px; }
+  .hero-desc b{ color: var(--text); font-weight: 600; }
+
+  .cta-row{ display:flex; gap: 14px; flex-wrap: wrap; }
+  .btn{
+    font-family: var(--mono); font-size: 13.5px; font-weight: 600;
+    padding: 13px 22px; border-radius: 8px; display:inline-flex; align-items:center; gap:8px;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn-primary{ background: var(--coral); color: #17110F; }
+  .btn-ghost{ border: 1px solid var(--line); color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--mint); }
+
+  /* ---------- TERMINAL ---------- */
+  .terminal{
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px; padding: 12px 16px;
+    border-bottom: 1px solid var(--line); background: var(--panel-2);
+  }
+  .term-dot{ width:10px; height:10px; border-radius:50%; }
+  .term-bar span:nth-child(1){ background:#FF6B5B; }
+  .term-bar span:nth-child(2){ background:#E3B341; }
+  .term-bar span:nth-child(3){ background:#7EE3C9; }
+  .term-title{ font-family: var(--mono); font-size:12px; color: var(--text-dim); margin-left: 8px; }
+
+  .term-body{ padding: 20px; font-family: var(--mono); font-size: 13.5px; min-height: 230px; }
+  .term-line{ color: var(--mint); margin-bottom: 14px; }
+  .term-line .prompt{ color: var(--slate); }
+  .term-line .method{ color: var(--amber); font-weight:700; }
+
+  .json{ white-space: pre-wrap; color: var(--text-dim); }
+  .json .key{ color: var(--amber); }
+  .json .str{ color: var(--mint); }
+  .json .punc{ color: var(--slate); }
+  .cursor{ display:inline-block; width:7px; height:14px; background: var(--mint); animation: blink 1s steps(1) infinite; vertical-align: -2px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 72px 0; border-top: 1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; gap: 14px; margin-bottom: 36px; }
+  .sec-route{ font-family: var(--mono); font-size: 12.5px; color: var(--slate); }
+  .sec-title{ font-family: var(--mono); font-weight: 700; font-size: 26px; }
+
+  .fade-in{ opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.show{ opacity:1; transform:none; }
+
+  /* ---------- ABOUT ---------- */
+  .about-body{ color: var(--text-dim); font-size: 16px; max-width: 720px; }
+  .about-body b{ color: var(--text); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 780px){ .skills-grid{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px){ .skills-grid{ grid-template-columns: 1fr; } }
+  .skill-card{ background: var(--panel); border:1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .skill-card h4{ font-family: var(--mono); font-size: 12px; color: var(--slate); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .tag-list{ display:flex; flex-wrap:wrap; gap: 7px; }
+  .tag{ font-family: var(--mono); font-size: 12px; background: var(--panel-2); border:1px solid var(--line); color: var(--text); padding: 5px 10px; border-radius: 6px; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-card{ background: var(--panel); border:1px solid var(--line); border-radius: 10px; padding: 24px 26px; }
+  .exp-top{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:4px; }
+  .exp-role{ font-weight:700; font-size: 17px; }
+  .exp-date{ font-family: var(--mono); font-size: 12.5px; color: var(--mint); }
+  .exp-org{ color: var(--text-dim); font-size: 14px; margin-bottom: 16px; }
+  .commit-list{ list-style:none; }
+  .commit-list li{ display:flex; gap: 10px; font-size: 14.5px; color: var(--text-dim); margin-bottom: 10px; }
+  .commit-list li::before{ content:'commit'; font-family: var(--mono); font-size: 11px; color: var(--slate); background: var(--panel-2); border-radius:4px; padding: 2px 6px; height: fit-content; }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{ display:grid; gap: 18px; }
+  .proj-card{
+    background: var(--panel); border:1px solid var(--line); border-radius: 10px; padding: 22px 24px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .proj-card:hover{ border-color: var(--mint); transform: translateY(-3px); }
+  .proj-top{ display:flex; align-items:center; gap: 12px; margin-bottom: 10px; flex-wrap:wrap; }
+  .method-tag{ font-family: var(--mono); font-weight:700; font-size: 12px; padding: 3px 9px; border-radius:5px; }
+  .method-get{ background: rgba(126,227,201,0.15); color: var(--mint); }
+  .method-post{ background: rgba(227,179,65,0.15); color: var(--amber); }
+  .proj-path{ font-family: var(--mono); font-size: 14.5px; color: var(--text); }
+  .status{ margin-left:auto; font-family: var(--mono); font-size: 11.5px; color: var(--mint); border:1px solid var(--line); padding:2px 8px; border-radius: 10px; }
+  .proj-desc{ color: var(--text-dim); font-size: 14.5px; margin-bottom: 14px; }
+  .proj-desc li{ margin-bottom: 6px; margin-left: 18px; }
+  .proj-foot{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 10px; }
+  .proj-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+  .proj-link{ font-family: var(--mono); font-size: 12.5px; color: var(--coral); border-bottom: 1px solid transparent; }
+  .proj-link:hover{ border-color: var(--coral); }
+
+  /* ---------- EDUCATION ---------- */
+  .timeline{ position:relative; padding-left: 26px; }
+  .timeline::before{ content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background: var(--line); }
+  .tl-item{ position:relative; margin-bottom: 28px; }
+  .tl-item::before{ content:''; position:absolute; left:-26px; top:4px; width:11px; height:11px; border-radius:50%; background: var(--bg); border: 2px solid var(--amber); }
+  .tl-item:last-child{ margin-bottom:0; }
+  .tl-top{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .tl-title{ font-weight:700; font-size: 15.5px; }
+  .tl-date{ font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); }
+  .tl-sub{ color: var(--text-dim); font-size: 14px; }
+
+  /* ---------- CERTS ---------- */
+  .cert-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .cert-chip{ font-size: 13.5px; background: var(--panel); border:1px solid var(--line); padding: 9px 14px; border-radius: 8px; color: var(--text-dim); }
+  .cert-chip b{ color: var(--text); font-weight:600; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ border-top: 1px solid var(--line); padding: 60px 0 40px; }
+  .contact-inner{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap: 24px; }
+  .contact-big{ font-family: var(--mono); font-weight:800; font-size: clamp(26px, 3.6vw, 40px); max-width: 560px; line-height:1.2; }
+  .contact-big .accent{ color: var(--mint); }
+  .contact-links{ display:flex; flex-direction:column; gap: 10px; font-family: var(--mono); font-size: 14px; }
+  .contact-links a{ color: var(--text-dim); }
+  .contact-links a:hover{ color: var(--coral); }
+  .footnote{ margin-top: 40px; font-family: var(--mono); font-size: 12px; color: var(--slate); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  @media (max-width: 640px){
+    section{ padding: 52px 0; }
+    .sec-title{ font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="brand">bakkuri<span>.</span>snigdha</div>
+    <nav class="routes" id="routes">
+      <button class="route-pill active" data-route="about">/about</button>
+      <button class="route-pill" data-route="skills">/skills</button>
+      <button class="route-pill" data-route="experience">/experience</button>
+      <button class="route-pill" data-route="projects">/projects</button>
+      <button class="route-pill" data-route="education">/education</button>
+      <button class="route-pill" data-route="contact">/contact</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" style="border-top:none;">
+    <div>
+      <div class="eyebrow">Fresher · Full Stack Developer · Hyderabad</div>
+      <h1>Hi, I'm <span class="accent">Snigdha</span>.<br>I build full-stack apps.</h1>
+      <p class="hero-desc">
+        Computer Science graduate who likes the part of the stack where a backend, a database, and a
+        React front end all have to agree with each other — <b>Java &amp; Spring Boot</b> underneath,
+        <b>React</b> up top, <b>MySQL</b> holding it together.
+        Three shipped projects and a full-stack internship, with a lot more still to learn.
+      </p>
+      <div class="cta-row">
+        <a href="#projects" class="btn btn-primary">View projects →</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+        <span class="term-title">snigdha-api — zsh</span>
+      </div>
+      <div class="term-body" id="termBody">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head"><span class="sec-route">GET /about</span><span class="sec-title">About</span></div>
+    <p class="about-body fade-in">
+      I'm a Computer Science graduate from <b>Anurag College of Engineering</b> (2020–2024), based in Hyderabad.
+      I'm a fresher, and I like building things end to end — a database, an API, and a front end that all
+      actually agree with each other. Recent work spans a hospital management system, a fraud-detection engine
+      for online payments, and a blockchain-based e-KYC verifier — each one taught me something different about
+      building software that has to be <b>correct</b>, not just working on my machine.
+      I completed a Full Stack Java Development internship with <b>ExcelR</b> and I'm currently looking for an
+      entry-level Software Developer role where I can keep learning and shipping.
+    </p>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="sec-route">GET /skills</span><span class="sec-title">Skills</span></div>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <h4>Languages</h4>
+        <div class="tag-list">
+          <span class="tag">Java</span><span class="tag">SQL</span><span class="tag">JavaScript</span>
+          <span class="tag">C</span><span class="tag">Python</span><span class="tag">Ruby</span><span class="tag">.NET</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>Frameworks &amp; Libraries</h4>
+        <div class="tag-list">
+          <span class="tag">Spring Boot</span><span class="tag">React.js</span>
+          <span class="tag">REST APIs</span><span class="tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>Databases</h4>
+        <div class="tag-list">
+          <span class="tag">MySQL</span><span class="tag">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>Front-End</h4>
+        <div class="tag-list">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>Tools &amp; IDEs</h4>
+        <div class="tag-list">
+          <span class="tag">STS</span><span class="tag">Eclipse</span><span class="tag">VS Code</span>
+          <span class="tag">MySQL Workbench</span><span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>Core Concepts</h4>
+        <div class="tag-list">
+          <span class="tag">OOP</span><span class="tag">Data Structures</span><span class="tag">API Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="sec-route">GET /experience</span><span class="sec-title">Experience</span></div>
+    <div class="exp-card fade-in">
+      <div class="exp-top">
+        <span class="exp-role">Full Stack Development Intern (Java)</span>
+        <span class="exp-date">2024</span>
+      </div>
+      <div class="exp-org">ExcelR — Full Stack Java Development Program</div>
+      <ul class="commit-list">
+        <li>Completed an intensive full-stack training program covering Java, Spring Boot, React, HTML, CSS, JavaScript, Bootstrap, and MySQL.</li>
+        <li>Built and debugged full-stack modules under mentorship, applying REST API design and relational database principles.</li>
+        <li>Received Internship Completion Certificate in Full Stack Development Using Java.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head"><span class="sec-route">GET /projects</span><span class="sec-title">Projects</span></div>
+    <div class="proj-grid">
+
+      <div class="proj-card fade-in">
+        <div class="proj-top">
+          <span class="method-tag method-post">POST</span>
+          <span class="proj-path">/hospital-management-system</span>
+          <span class="status">200 OK</span>
+        </div>
+        <ul class="proj-desc">
+          <li>Full-stack hospital management system covering patient records, appointments, and staff workflows.</li>
+          <li>Designed and integrated RESTful APIs that improved data access reliability across modules.</li>
+          <li>Optimized database queries, cutting average page load time by 40%.</li>
+        </ul>
+        <div class="proj-foot">
+          <div class="proj-tags"><span class="tag">React</span><span class="tag">Spring Boot</span><span class="tag">MySQL</span></div>
+          <a class="proj-link" href="https://github.com/SnigdhaBakkuri" target="_blank" rel="noopener">View source →</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in">
+        <div class="proj-top">
+          <span class="method-tag method-get">GET</span>
+          <span class="proj-path">/fraud-detection-payments</span>
+          <span class="status">200 OK</span>
+        </div>
+        <ul class="proj-desc">
+          <li>Behavior-based fraud detection modeling fine-grained co-occurrences of transactional features.</li>
+          <li>Integrated a fraud-alert mechanism into a user-friendly payment gateway with secure authentication.</li>
+          <li>Core detection logic and application built in Java.</li>
+        </ul>
+        <div class="proj-foot">
+          <div class="proj-tags"><span class="tag">Java</span><span class="tag">Security</span></div>
+          <a class="proj-link" href="https://github.com/SnigdhaBakkuri" target="_blank" rel="noopener">View source →</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade-in">
+        <div class="proj-top">
+          <span class="method-tag method-get">GET</span>
+          <span class="proj-path">/ekyc-blockchain</span>
+          <span class="status">200 OK</span>
+        </div>
+        <ul class="proj-desc">
+          <li>e-KYC identity verification system on blockchain, enabling secure, decentralized authentication.</li>
+          <li>User-consent enforcement so identity data is only verified with explicit approval.</li>
+          <li>Front end in HTML, CSS, and JavaScript; backend logic in Java.</li>
+        </ul>
+        <div class="proj-foot">
+          <div class="proj-tags"><span class="tag">Blockchain</span><span class="tag">JavaScript</span><span class="tag">Java</span></div>
+          <a class="proj-link" href="https://github.com/SnigdhaBakkuri" target="_blank" rel="noopener">View source →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="sec-route">GET /education</span><span class="sec-title">Education</span></div>
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-top"><span class="tl-title">B.Tech, Computer Science &amp; Engineering</span><span class="tl-date">2020 – 2024</span></div>
+        <div class="tl-sub">Anurag College of Engineering · CGPA 7.85 / 10</div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-top"><span class="tl-title">Intermediate (MPC)</span><span class="tl-date">2018 – 2020</span></div>
+        <div class="tl-sub">New Chaitanya Junior College · 90%</div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-top"><span class="tl-title">Secondary Education</span><span class="tl-date">2018</span></div>
+        <div class="tl-sub">Telangana Social Welfare Residential Institutions Society · CGPA 9.5 / 10</div>
+      </div>
+    </div>
+
+    <div style="height: 36px;"></div>
+    <div class="cert-row fade-in">
+      <span class="cert-chip"><b>Full Stack Java</b> — ExcelR</span>
+      <span class="cert-chip"><b>Full Stack Java</b> — Coign Consultants</span>
+      <span class="cert-chip"><b>MERN Stack</b> — Coign Consultants</span>
+      <span class="cert-chip"><b>Front-End Developer</b> — Learntricks</span>
+      <span class="cert-chip"><b>Soft Skills Development</b> — TCS</span>
+    </div>
+  </section>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div class="contact-big">Let's build something that <span class="accent">actually ships</span>. Reach out anytime.</div>
+      <div class="contact-links">
+        <a href="mailto:snigdhabakkuri@gmail.com">snigdhabakkuri@gmail.com</a>
+        <a href="tel:+917093190246">+91 7093190246</a>
+        <a href="https://www.linkedin.com/in/snigdha-bakkuri-057baa286" target="_blank" rel="noopener">linkedin.com/in/snigdha-bakkuri</a>
+        <a href="https://github.com/SnigdhaBakkuri" target="_blank" rel="noopener">github.com/SnigdhaBakkuri</a>
+      </div>
+    </div>
+    <div class="footnote">
+      <span>Hyderabad, Telangana</span>
+      <span>Built with HTML, CSS &amp; JS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const routes = {
+    about: {
+      method: 'GET', path: '/about',
+      json: {
+        name: "Bakkuri Snigdha",
+        role: "Full Stack Developer (Fresher)",
+        location: "Hyderabad, Telangana",
+        focus: ["Java", "Spring Boot", "React", "MySQL"]
+      }
+    },
+    skills: {
+      method: 'GET', path: '/skills',
+      json: {
+        languages: ["Java", "SQL", "JavaScript", "C"],
+        frameworks: ["Spring Boot", "React.js"],
+        databases: ["MySQL", "MongoDB"]
+      }
+    },
+    experience: {
+      method: 'GET', path: '/experience',
+      json: {
+        company: "ExcelR",
+        role: "Full Stack Java Development Intern",
+        year: 2024,
+        status: "completed"
+      }
+    },
+    projects: {
+      method: 'GET', path: '/projects',
+      json: {
+        count: 3,
+        featured: "Online Hospital Management System",
+        stack: ["React", "Spring Boot", "MySQL"]
+      }
+    },
+    education: {
+      method: 'GET', path: '/education',
+      json: {
+        degree: "B.Tech, CSE",
+        college: "Anurag College of Engineering",
+        cgpa: 7.85,
+        years: "2020-2024"
+      }
+    },
+    contact: {
+      method: 'GET', path: '/contact',
+      json: {
+        email: "snigdhabakkuri@gmail.com",
+        phone: "+91 7093190246",
+        github: "github.com/SnigdhaBakkuri"
+      }
+    }
+  };
+
+  function syntaxHighlight(obj){
+    let json = JSON.stringify(obj, null, 2);
+    json = json.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    json = json.replace(/("(\\.|[^"\\])*")(\s*:)?/g, function(match, p1, p2, p3){
+      if(p3){
+        return '<span class="key">' + p1 + '</span>' + p3;
+      } else {
+        return '<span class="str">' + p1 + '</span>';
+      }
+    });
+    json = json.replace(/([{}\[\],])/g, '<span class="punc">$1</span>');
+    return json;
+  }
+
+  function renderRoute(name){
+    const r = routes[name];
+    const term = document.getElementById('termBody');
+    term.innerHTML =
+      '<div class="term-line"><span class="prompt">$</span> curl -X <span class="method">' + r.method + '</span> https://snigdha.dev' + r.path + '</div>' +
+      '<div class="json">' + syntaxHighlight(r.json) + '<span class="cursor"></span></div>';
+
+    document.querySelectorAll('.route-pill').forEach(el => {
+      el.classList.toggle('active', el.dataset.route === name);
+    });
+  }
+
+  document.querySelectorAll('.route-pill').forEach(el => {
+    el.addEventListener('click', () => {
+      renderRoute(el.dataset.route);
+      document.getElementById(el.dataset.route)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  renderRoute('about');
+
+  // Scroll spy: highlight nav + trigger fade-ins
+  const sections = ['about','skills','experience','projects','education','contact'];
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting && entry.target.id !== 'contact'){
+        const name = entry.target.id;
+        if(routes[name]){
+          document.querySelectorAll('.route-pill').forEach(el => {
+            el.classList.toggle('active', el.dataset.route === name);
+          });
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el) navObserver.observe(el);
+  });
+</script>
+
+</body>
+</html>
